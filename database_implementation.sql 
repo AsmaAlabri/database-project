@@ -1,0 +1,67 @@
+-- 1. Department Table
+CREATE TABLE Department (
+    DNUM INT PRIMARY KEY,
+    DName VARCHAR(100) NOT NULL
+);
+
+-- 2. Employee Table
+CREATE TABLE Employee (
+    SSN INT PRIMARY KEY,
+    Fname VARCHAR(50) NOT NULL,
+    Lname VARCHAR(50) NOT NULL,
+    BirthDate DATE,
+    Gender CHAR(1),
+    DNUM INT,
+    SuperSSN INT,
+    FOREIGN KEY (DNUM) REFERENCES Department(DNUM),
+    FOREIGN KEY (SuperSSN) REFERENCES Employee(SSN)
+);
+
+-- 3. Project Table
+CREATE TABLE Project (
+    PNumber INT PRIMARY KEY,
+    PName VARCHAR(100) NOT NULL,
+    Location VARCHAR(100),
+    City VARCHAR(100),
+    DNUM INT,
+    FOREIGN KEY (DNUM) REFERENCES Department(DNUM)
+);
+
+-- 4. Works_On Table
+CREATE TABLE Works_On (
+    SSN INT,
+    PNumber INT,
+    WorkingHours DECIMAL(4,2),
+    PRIMARY KEY (SSN, PNumber),
+    FOREIGN KEY (SSN) REFERENCES Employee(SSN),
+    FOREIGN KEY (PNumber) REFERENCES Project(PNumber)
+);
+
+-- 5. Dept_Locations Table
+CREATE TABLE Dept_Locations (
+    Location VARCHAR(100),
+    City VARCHAR(100),
+    DNUM INT,
+    PRIMARY KEY (Location, City, DNUM),
+    FOREIGN KEY (DNUM) REFERENCES Department(DNUM)
+);
+
+-- 6. Manages Table
+CREATE TABLE Manages (
+    DNUM INT,
+    SSN INT UNIQUE,
+    HireDate DATE,
+    PRIMARY KEY (DNUM, SSN),
+    FOREIGN KEY (DNUM) REFERENCES Department(DNUM),
+    FOREIGN KEY (SSN) REFERENCES Employee(SSN)
+);
+
+-- 7. Dependent Table
+CREATE TABLE Dependent (
+    SSN INT,
+    DependentName VARCHAR(100),
+    Gender CHAR(1),
+    BirthDate DATE,
+    PRIMARY KEY (SSN, DependentName),
+    FOREIGN KEY (SSN) REFERENCES Employee(SSN)
+);
